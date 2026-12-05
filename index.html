@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sai Ram Reddy Solleti — AI/ML Engineer</title>
-<meta name="description" content="AI/ML engineer building voice agents, vision models, explainable health ML and IoT systems. M.S. Applied AI at Purdue University Northwest, 4.0 GPA, graduating December 2026.">
+<meta name="description" content="AI/ML engineer building voice agents, vision models, explainable health ML and IoT systems. M.S. Applied AI at Purdue University, 4.0 GPA, graduating December 2026.">
 <meta name="author" content="Sai Ram Reddy Solleti">
 <link rel="canonical" href="https://solleti.dev/">
 <meta property="og:type" content="website">
@@ -287,7 +287,7 @@ footer a:hover{color:var(--fg)}
 
 <section id="about">
   <div class="wrap">
-    <div class="sh rv"><h2>Built to run,<br><span class="o">not just demo.</span></h2><p>M.S. Applied AI at Purdue University Northwest, with a bachelor's in Internet of Things behind it.</p></div>
+    <div class="sh rv"><h2>Built to run,<br><span class="o">not just demo.</span></h2><p>M.S. Applied AI at Purdue University, with a bachelor's in Internet of Things behind it.</p></div>
     <div class="bento">
       <div class="b bio rv"><span class="lbl">about</span>
         <p>I build machine learning into systems that run outside the notebook: a phone agent that books hotel rooms, a road-sign classifier, an explainable hypertension-risk model, and IoT prototypes. <b>I report the numbers that went against me too.</b></p>
@@ -326,10 +326,10 @@ footer a:hover{color:var(--fg)}
     <div class="sh rv"><h2>Research, work<br><span class="o">and study.</span></h2><p>Newest first. The line fills in as you scroll.</p></div>
     <div class="tl" id="tl">
       <div class="fill" id="fill"></div>
-      <div class="ti"><div class="d"><b>Jan 2025</b>May 2026</div><div class="c"><span class="k">research</span><h3>Research Assistant</h3><div class="org">Purdue University Northwest</div>
-        <p><b>Aug 2025 – May 2026.</b> Worked with Dr. Ashok Vardhan Raja on conversational AI and applied machine learning, taking the Hotel Voice Agent from implementation through evaluation design, measurement and technical write-up.</p>
+      <div class="ti"><div class="d"><b>Jan 2025</b>May 2026</div><div class="c"><span class="k">research</span><h3>Research Assistant</h3><div class="org">Purdue University</div>
+        <p><b>Aug 2025 – May 2026.</b> With Dr. Ashok Vardhan Raja, ran the Hotel Voice Agent study end to end: designed the 90-call staged evaluation, measured task completion and turn latency (4.8 s median, 8.4 s p95), traced all four failed calls to interface design rather than model quality, and wrote the IEEE-format paper.</p>
         <p><b>Jan 2025 – May 2025.</b> Worked with Yingbo Ma on an LLM chat app for ten non-Latin scripts, transliterating in the browser so raw text never leaves the client: 93.4% exact match on 1,000 prompts at 1.2 s median round trip.</p></div></div>
-      <div class="ti"><div class="d"><b>Jan 2025</b>Dec 2026</div><div class="c"><span class="k">education</span><h3>M.S. Applied Artificial Intelligence</h3><div class="org">Purdue University Northwest · GPA 4.0 / 4.0</div>
+      <div class="ti"><div class="d"><b>Jan 2025</b>Dec 2026</div><div class="c"><span class="k">education</span><h3>M.S. Applied Artificial Intelligence</h3><div class="org">Purdue University · GPA 4.0 / 4.0</div>
         <p>Coursework across practical deep learning, quantum machine learning, generative AI, applied machine learning, high-performance computing and data visualization.</p></div></div>
       <div class="ti"><div class="d"><b>Jul 2024</b>Sep 2024</div><div class="c"><span class="k">industry</span><h3>Process Associate</h3><div class="org">Genpact</div>
         <p>Resolved customer queries with cross-functional teams, cutting average response time by 15%, and supported the rollout of new process policies and internal systems.</p></div></div>
@@ -412,15 +412,15 @@ const V={
    <text class="tx" x="8" y="104">df = read_csv("sales.csv")</text></svg><div style="font:500 12px var(--mono);color:var(--mut);margin-top:12px">spaCy NER + GloVe · 100-snippet library</div>`};
 const PROJ=[
  {k:"health",ac:"#3cf0be",cat:"Explainable health ML",y:2026,t:"Hypertension Positive Deviance",r:"hypertension-positive-deviance",m:"0.787",ml:"AUROC on a later NHANES cycle",
-  d:"Who stays normotensive when a model says they shouldn't? A group project: a survey-weighted risk model, EBM and XGBoost transferred to a later NHANES cycle with no recalibration. Boosting barely helped but changed who was labelled a positive deviant.",tags:["Python","R survey","XGBoost","InterpretML","SHAP"]},
+  d:"Who stays normotensive when a model says they shouldn't? I led the four-person team and built the complete implementation: a survey-weighted risk model, EBM and XGBoost transferred to a later NHANES cycle with no recalibration. Boosting barely helped but changed who was labelled a positive deviant.",tags:["Python","R survey","XGBoost","InterpretML","SHAP"]},
  {k:"voice",ac:"#29b6ff",cat:"Conversational AI",y:2026,t:"Hotel Voice Agent",r:"hotel-voice-agent",m:"95.6%",ml:"task completion, 90 staged calls",
-  d:"A phone line that takes hotel reservations with no human on it. Twilio and Deepgram handle the call, an LLM tool-calling agent in n8n works against a FastAPI booking backend on PostgreSQL, and ElevenLabs speaks the reply. All four failed calls were interface design, not model quality.",tags:["Twilio","Deepgram","ElevenLabs","n8n","FastAPI","PostgreSQL","AWS EC2"]},
- {k:"quantum",ac:"#7c8cff",cat:"Quantum computing",y:2026,t:"Quantum-Secured Voting",r:"quantum-secured-voting",m:"96-bit",ml:"ballot receipts from real circuits",
-  d:"Ballot receipts and BB84 keys come from real Qiskit circuits rather than a pseudo-random generator. Voter identity is decoupled from ballots by SHA-256 commitment, and every event goes to a hash-chained audit log.",tags:["Qiskit","Qiskit Aer","Flask","SQLite"]},
+  d:"A phone line that takes hotel reservations with no human on it. Twilio and Deepgram handle the call, an LLM tool-calling agent in n8n works against a FastAPI booking backend on PostgreSQL, and ElevenLabs speaks the reply, all deployed with Docker on AWS EC2. All four failed calls were interface design, not model quality.",tags:["Twilio","Deepgram","ElevenLabs","n8n","FastAPI","PostgreSQL","AWS EC2"]},
+ {k:"quantum",ac:"#7c8cff",cat:"Quantum computing",y:2026,t:"Quantum-Secured Voting",r:"quantum-secured-voting",m:"96-bit",ml:"ballot receipts from simulated qubits",
+  d:"Ballot receipts and BB84 keys come from Qiskit circuits run on the Aer simulator, so the randomness is simulated today and the same circuits can target quantum hardware. Voter identity is decoupled from ballots by SHA-256 commitment, and every event goes to a hash-chained audit log.",tags:["Qiskit","Qiskit Aer","Flask","SQLite"]},
  {k:"vision",ac:"#3cf0be",cat:"Computer vision",y:2026,t:"Road Sign Classification",r:"road-sign-classification-resnet50",m:"98.46%",ml:"accuracy on held-out images",
   d:"Two-phase ResNet-50 transfer learning on GTSRB: the head first on a frozen backbone (validation 79.2% to 92.6%), then the full network with cosine annealing and early stopping, with EfficientNet-B0 as a lighter comparison.",tags:["PyTorch","ResNet-50","EfficientNet-B0","torchvision"]},
- {k:"ts",ac:"#29b6ff",cat:"Time series",y:2026,t:"Transformer Forecasting",r:"transformer-time-series-forecasting",m:"R² 0.921",ml:"on held-out Bitcoin windows",
-  d:"A decoder-only transformer written from scratch in PyTorch, trained on 1,748 forty-step windows from an 87,000-record dataset. Residuals concentrate in high-volatility windows, where a model this size should struggle.",tags:["PyTorch","Pandas","NumPy","Scikit-learn"]},
+ {k:"ts",ac:"#29b6ff",cat:"Time series",y:2026,t:"Transformer Forecasting",r:"transformer-time-series-forecasting",m:"−8.5% MSE",ml:"vs. a last-value baseline, held-out Bitcoin windows",
+  d:"A decoder-only transformer written from scratch in PyTorch, trained on 1,358 forty-step windows of 1,748 BTC records, with 310 windows held out. Against a naive last-value forecast on the same windows it cuts MSE 8.5% (0.0348 vs 0.0380), but the baseline scores slightly higher R² (0.927 vs 0.921) and lower MAE, so most of the fit comes from persistence. Residuals concentrate in high-volatility windows.",tags:["PyTorch","Pandas","NumPy","Scikit-learn"]},
  {k:"lang",ac:"#7c8cff",cat:"NLP & speech",y:2025,t:"Multilingual Transliteration Chat",r:"multilingual-transliteration-chat",m:"93.4%",ml:"exact match, 1,000 prompts",
   d:"Chat with an LLM in ten non-Latin scripts, transliterated in the browser so raw text never leaves the client. No benchmark existed, so I built one: 100 questions in 10 languages, with faster-whisper voice input.",tags:["React","Node.js","OpenAI API","faster-whisper"]},
  {k:"code",ac:"#3cf0be",cat:"NLP",y:2024,t:"Lang2Code",r:"Lang2Code",m:"20",ml:"intents from 525 labelled queries",
