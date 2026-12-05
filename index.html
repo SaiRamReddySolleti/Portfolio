@@ -163,7 +163,14 @@ h2 .o{color:transparent;-webkit-text-stroke:1.2px rgba(238,243,246,.6)}
 #certdlg::backdrop{background:rgba(3,5,8,.75);backdrop-filter:blur(6px)}
 #certdlg[open]{animation:dlg .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes dlg{from{opacity:0;transform:translateY(16px) scale(.97)}}
-#certdlg img{display:block;width:100%;height:auto}
+#certdlg img{display:block;width:auto;max-width:100%;max-height:78vh;height:auto;margin:0 auto}
+.cv{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;text-align:left;width:100%;cursor:zoom-in;transition:border-color .25s,background .25s}
+.cv:hover{border-color:var(--line2);background:rgba(255,255,255,.06)}
+.cv:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.cv>div{flex:1;min-width:0}
+.cv span{display:block;line-height:1.45;margin-top:3px}
+.cv em{flex:none;margin-left:auto;padding-left:8px;font:500 11px/1 var(--mono);font-style:normal;color:var(--dim);transition:color .25s}
+.cv:hover em{color:var(--mint)}
 #certdlg .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);font-size:15px}
 #certdlg .cap a{color:var(--mint);font-weight:600;font-size:14px}
 #certdlg .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:rgba(6,8,11,.75);color:#fff;font-size:22px;line-height:1;cursor:pointer}
@@ -293,12 +300,15 @@ footer a:hover{color:var(--fg)}
       <div class="b paper rv"><span class="lbl">published · 2026 ieee world ai iot congress</span><h3><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=11569619" target="_blank" rel="noopener">Agentic Purchase: A Trust-Aware Multi-Agent Framework for Autonomous E-Commerce with Live Marketplace Integration</a></h3>
         <p>Kranthi Gadi, Sai Ram Reddy Solleti, Karthisri Meghana Guntupalli and Ashok Vardhan Raja.</p><a class="tag" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=11569619" target="_blank" rel="noopener">Read on IEEE Xplore ↗</a></div>
       <div class="b certs rv"><span class="lbl">certifications</span><div class="aws">
-        <figure class="awc"><button class="thumb" type="button" data-cert="certs/aws-cloud-practitioner.jpg" data-title="AWS Certified Cloud Practitioner" data-verify="https://cp.certmetrics.com/amazon/en/public/verify/credential/582f359aaf2d4832bea6b7c75635a962" aria-label="View the AWS Certified Cloud Practitioner certificate"><img src="certs/aws-cloud-practitioner.jpg" alt="" loading="lazy"><span>View certificate</span></button>
+        <figure class="awc"><button class="thumb" type="button" data-cert="certs/aws-cloud-practitioner.jpg" data-title="AWS Certified Cloud Practitioner" data-verify="https://cp.certmetrics.com/amazon/en/public/verify/credential/582f359aaf2d4832bea6b7c75635a962" data-vlabel="Verify on AWS ↗" aria-label="View the AWS Certified Cloud Practitioner certificate"><img src="certs/aws-cloud-practitioner.jpg" alt="" loading="lazy"><span>View certificate</span></button>
           <figcaption><b>AWS Certified Cloud Practitioner</b><span>Issued Sep 2026 · valid to Sep 2029</span><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/582f359aaf2d4832bea6b7c75635a962" target="_blank" rel="noopener">Verify on AWS ↗</a></figcaption></figure>
-        <figure class="awc"><button class="thumb" type="button" data-cert="certs/aws-ai-practitioner.jpg" data-title="AWS Certified AI Practitioner" data-verify="https://cp.certmetrics.com/amazon/en/public/verify/credential/e379bd42f64a48e681e3a071457ef3e8" aria-label="View the AWS Certified AI Practitioner certificate"><img src="certs/aws-ai-practitioner.jpg" alt="" loading="lazy"><span>View certificate</span></button>
+        <figure class="awc"><button class="thumb" type="button" data-cert="certs/aws-ai-practitioner.jpg" data-title="AWS Certified AI Practitioner" data-verify="https://cp.certmetrics.com/amazon/en/public/verify/credential/e379bd42f64a48e681e3a071457ef3e8" data-vlabel="Verify on AWS ↗" aria-label="View the AWS Certified AI Practitioner certificate"><img src="certs/aws-ai-practitioner.jpg" alt="" loading="lazy"><span>View certificate</span></button>
           <figcaption><b>AWS Certified AI Practitioner</b><span>Issued Aug 2026 · valid to Aug 2029</span><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/e379bd42f64a48e681e3a071457ef3e8" target="_blank" rel="noopener">Verify on AWS ↗</a></figcaption></figure></div><div class="cl">
-        <div class="ce"><i>CCNA</i><div><b>Cisco CCNA</b><span>2024</span></div></div>
-        <div class="ce"><i>IoT</i><div><b>Cisco Introduction to IoT</b><span>2022</span></div></div></div></div>
+        <button class="ce cv" type="button" data-cert="certs/ccna-itn.jpg" data-title="CCNAv7: Introduction to Networks" data-verify="certs/ccna-itn.pdf" data-vlabel="Open original PDF ↗" aria-label="View the CCNAv7: Introduction to Networks certificate"><i>NET</i><div><b>CCNAv7: Introduction to Networks</b><span>Cisco Networking Academy · Feb 2024</span></div><em>View</em></button>
+        <button class="ce cv" type="button" data-cert="certs/python-3-programming.jpg" data-title="Python 3 Programming" data-verify="https://coursera.org/verify/specialization/ZNZ7GGCEYPD9" data-vlabel="Verify on Coursera ↗" aria-label="View the Python 3 Programming certificate"><i>PY</i><div><b>Python 3 Programming</b><span>UMich · Coursera · Oct 2023</span></div><em>View</em></button>
+        <button class="ce cv" type="button" data-cert="certs/java-full-stack.jpg" data-title="Java Full Stack" data-verify="certs/java-full-stack.pdf" data-vlabel="Open original PDF ↗" aria-label="View the Java Full Stack certificate"><i>JAVA</i><div><b>Java Full Stack</b><span>Wipro TalentNext · Oct 2023</span></div><em>View</em></button>
+        <button class="ce cv" type="button" data-cert="certs/intro-to-iot.jpg" data-title="Introduction to IoT" data-verify="certs/intro-to-iot.pdf" data-vlabel="Open original PDF ↗" aria-label="View the Introduction to IoT certificate"><i>IoT</i><div><b>Introduction to IoT</b><span>Cisco Networking Academy · Jun 2022</span></div><em>View</em></button>
+        <button class="ce cv" type="button" data-cert="certs/cybersecurity-essentials.jpg" data-title="Cybersecurity Essentials" data-verify="certs/cybersecurity-essentials.pdf" data-vlabel="Open original PDF ↗" aria-label="View the Cybersecurity Essentials certificate"><i>SEC</i><div><b>Cybersecurity Essentials</b><span>Cisco Networking Academy · Jun 2022</span></div><em>View</em></button></div></div>
     </div>
   </div>
 </section>
@@ -369,7 +379,7 @@ document.getElementById('tick').innerHTML=[...words,...words].map(w=>`<span>${w}
 const SK=[
  {t:"Models",h:"Machine learning & deep learning",u:"Road Sign Classification, Hypertension Positive Deviance, Transformer Forecasting",c:["Python","PyTorch","TensorFlow","Scikit-learn","XGBoost","Hugging Face","OpenCV","SHAP","InterpretML","LLM fine-tuning","RAG"]},
  {t:"Agents",h:"LLMs, voice & agents",u:"Hotel Voice Agent, Multilingual Transliteration Chat, the Agentic Purchase paper",c:["OpenAI API","Tool calling","Multi-agent systems","Whisper","Deepgram","ElevenLabs","Twilio","n8n"]},
- {t:"Devices",h:"IoT & embedded",u:"the NodeMCU fruit-ripeness detector and Raspberry Pi telemetry from my B.Tech",c:["Raspberry Pi","ESP8266 / ESP32","Arduino","MQTT","CoAP","BLE","Zigbee","LoRa","NB-IoT","ThingSpeak","Azure IoT Hub","CCNA networking"]},
+ {t:"Devices",h:"IoT & embedded",u:"the NodeMCU fruit-ripeness detector and Raspberry Pi telemetry from my B.Tech",c:["Raspberry Pi","ESP8266 / ESP32","Arduino","MQTT","CoAP","BLE","Zigbee","LoRa","NB-IoT","ThingSpeak","Azure IoT Hub","Cisco networking (CCNAv7)"]},
  {t:"Cloud & data",h:"Cloud, data & web",u:"every project above, from FastAPI backends to survey-weighted R",c:["AWS EC2 & S3","Docker","GitHub Actions","SQL","PostgreSQL","MongoDB","R survey","Pandas","FastAPI","Flask","React","Node.js"]}];
 const tabs=document.getElementById('tabs'),ind=document.getElementById('ind'),panel=document.getElementById('panel');
 SK.forEach((s,i)=>{const b=document.createElement('button');b.role='tab';b.id='tab'+i;b.textContent=s.t;b.setAttribute('aria-selected',i===0);b.onclick=()=>pick(i);tabs.appendChild(b);});
@@ -441,8 +451,10 @@ document.getElementById('stack').innerHTML=PROJ.map((p,i)=>`<article class="pj" 
     (function st(t){const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,4);el.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(st);})(t0);}
   document.querySelectorAll('.b').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');}));
   const dlg=document.getElementById('certdlg'),dimg=dlg.querySelector('img');
-  document.querySelectorAll('.thumb').forEach(t=>t.addEventListener('click',()=>{dimg.src=t.dataset.cert;dimg.alt=t.dataset.title+' certificate';
-    dlg.querySelector('.cap b').textContent=t.dataset.title;dlg.querySelector('.cap a').href=t.dataset.verify;dlg.showModal();}));
+  document.querySelectorAll('[data-cert]').forEach(t=>t.addEventListener('click',()=>{dimg.src=t.dataset.cert;dimg.alt=t.dataset.title+' certificate';
+    dlg.querySelector('.cap b').textContent=t.dataset.title;const va=dlg.querySelector('.cap a');
+    if(t.dataset.verify){va.href=t.dataset.verify;va.textContent=t.dataset.vlabel||'Verify ↗';va.hidden=false;}else{va.hidden=true;va.removeAttribute('href');}
+    dlg.showModal();}));
   dlg.querySelector('.x').addEventListener('click',()=>dlg.close());
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
   const copy=document.getElementById('copy'),toast=document.getElementById('toast');
