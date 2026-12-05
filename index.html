@@ -103,7 +103,7 @@ h2 .o{color:transparent;-webkit-text-stroke:1.2px rgba(238,243,246,.6)}
 
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:16px;
-  grid-template-areas:"bio bio photo s1" "bio bio photo s2" "s3 glass paper paper" "certs certs paper paper"}
+  grid-template-areas:"bio bio photo s1" "bio bio photo s2" "s3 glass paper paper" "certs certs certs certs"}
 @media(max-width:980px){.bento{grid-template-columns:repeat(2,1fr);grid-template-areas:"bio bio" "photo s1" "photo s2" "s3 glass" "paper paper" "certs certs"}}
 .b{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border-radius:var(--r);padding:26px;overflow:hidden;transition:border-color .3s}
 .b:hover{border-color:var(--line2)}
@@ -127,7 +127,10 @@ h2 .o{color:transparent;-webkit-text-stroke:1.2px rgba(238,243,246,.6)}
 .glass{grid-area:glass;padding:0;min-height:170px;background:radial-gradient(circle at 50% 50%,rgba(41,182,255,.18),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
 .glass canvas{position:absolute;inset:0;width:100%;height:100%}
 .paper{grid-area:paper;display:flex;flex-direction:column}
-.paper .tag{align-self:flex-start;margin-top:auto;font:500 12px/1 var(--mono);padding:8px 12px;border-radius:999px;border:1px solid rgba(60,240,190,.4);color:var(--mint)}
+.paper h3 a{transition:color .2s}
+.paper h3 a:hover{color:var(--mint)}
+.paper .tag:hover{background:rgba(60,240,190,.1)}
+.paper .tag{align-self:flex-start;transition:background .2s;margin-top:auto;font:500 12px/1 var(--mono);padding:8px 12px;border-radius:999px;border:1px solid rgba(60,240,190,.4);color:var(--mint)}
 .certs{grid-area:certs}
 .cl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:560px){.cl{grid-template-columns:1fr}}
@@ -135,6 +138,35 @@ h2 .o{color:transparent;-webkit-text-stroke:1.2px rgba(238,243,246,.6)}
 .ce i{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;font:700 11px/1 var(--mono);font-style:normal;color:#04121a;background:var(--aur)}
 .ce b{display:block;font-weight:600;font-size:14px;line-height:1.3}
 .ce span{font:500 11.5px/1 var(--mono);color:var(--dim)}
+
+/* AWS certificates: thumbnail, verify link, full-size viewer */
+.certs{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:start}
+.certs>.lbl{grid-column:1/-1;margin-bottom:2px}
+.certs .cl{grid-template-columns:1fr}
+.aws{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:980px){.certs{grid-template-columns:1fr}.certs .cl{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.aws,.certs .cl{grid-template-columns:1fr}}
+.awc{margin:0;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);overflow:hidden}
+.thumb{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;position:relative;width:100%;aspect-ratio:1600/1151;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.thumb:hover img{transform:scale(1.05)}
+.thumb span{position:absolute;right:10px;bottom:10px;font:500 11.5px/1 var(--mono);padding:7px 10px;border-radius:999px;background:rgba(6,8,11,.8);color:#fff;border:1px solid var(--line2);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+.thumb:hover span,.thumb:focus-visible span{opacity:1;transform:none}
+@media(hover:none){.thumb span{opacity:1;transform:none}}
+.awc figcaption{padding:12px 14px 14px;display:grid;gap:3px}
+.awc figcaption b{font-weight:600;font-size:14px;line-height:1.3}
+.awc figcaption span{font:500 11.5px/1.4 var(--mono);color:var(--dim)}
+.awc figcaption a{font:600 13px/1 var(--sans);color:var(--mint);margin-top:8px;justify-self:start}
+.awc figcaption a:hover{text-decoration:underline}
+#certdlg{border:1px solid var(--line2);border-radius:20px;padding:0;background:#0b1016;color:var(--fg);width:min(920px,94vw);max-width:none;overflow:hidden}
+#certdlg::backdrop{background:rgba(3,5,8,.75);backdrop-filter:blur(6px)}
+#certdlg[open]{animation:dlg .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(16px) scale(.97)}}
+#certdlg img{display:block;width:100%;height:auto}
+#certdlg .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);font-size:15px}
+#certdlg .cap a{color:var(--mint);font-weight:600;font-size:14px}
+#certdlg .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:rgba(6,8,11,.75);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 
 /* skills tabs */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:6px;border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;position:relative;background:rgba(255,255,255,.02)}
@@ -258,11 +290,13 @@ footer a:hover{color:var(--fg)}
       <div class="b stat s2 rv"><span class="lbl">voice agent</span><b class="aur" data-to="95.6" data-dec="1" data-suf="%">95.6%</b><span>task completion over 90 staged calls</span></div>
       <div class="b glass rv" aria-hidden="true"><canvas id="gl-bento"></canvas></div>
       <div class="b stat s3 rv"><span class="lbl">open source</span><b class="aur" data-to="7" data-dec="0">7</b><span>projects with public code on GitHub</span></div>
-      <div class="b paper rv"><span class="lbl">publication · ieee aiiot 2026</span><h3>Agentic Purchase: A Trust-Aware Multi-Agent Framework for Autonomous E-Commerce with Live Marketplace Integration</h3>
-        <p>Kranthi Gadi, Sai Ram Reddy Solleti, Karthisri Meghana Guntupalli and Ashok Vardhan Raja.</p><span class="tag">Accepted · 2026 IEEE World AI IoT Congress</span></div>
-      <div class="b certs rv"><span class="lbl">certifications</span><div class="cl">
-        <div class="ce"><i>AWS</i><div><b>AWS Certified Cloud Practitioner</b><span>2026</span></div></div>
-        <div class="ce"><i>AWS</i><div><b>AWS Certified AI Practitioner</b><span>2026</span></div></div>
+      <div class="b paper rv"><span class="lbl">published · 2026 ieee world ai iot congress</span><h3><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=11569619" target="_blank" rel="noopener">Agentic Purchase: A Trust-Aware Multi-Agent Framework for Autonomous E-Commerce with Live Marketplace Integration</a></h3>
+        <p>Kranthi Gadi, Sai Ram Reddy Solleti, Karthisri Meghana Guntupalli and Ashok Vardhan Raja.</p><a class="tag" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=11569619" target="_blank" rel="noopener">Read on IEEE Xplore ↗</a></div>
+      <div class="b certs rv"><span class="lbl">certifications</span><div class="aws">
+        <figure class="awc"><button class="thumb" type="button" data-cert="certs/aws-cloud-practitioner.jpg" data-title="AWS Certified Cloud Practitioner" data-verify="https://cp.certmetrics.com/amazon/en/public/verify/credential/582f359aaf2d4832bea6b7c75635a962" aria-label="View the AWS Certified Cloud Practitioner certificate"><img src="certs/aws-cloud-practitioner.jpg" alt="" loading="lazy"><span>View certificate</span></button>
+          <figcaption><b>AWS Certified Cloud Practitioner</b><span>Issued Sep 2026 · valid to Sep 2029</span><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/582f359aaf2d4832bea6b7c75635a962" target="_blank" rel="noopener">Verify on AWS ↗</a></figcaption></figure>
+        <figure class="awc"><button class="thumb" type="button" data-cert="certs/aws-ai-practitioner.jpg" data-title="AWS Certified AI Practitioner" data-verify="https://cp.certmetrics.com/amazon/en/public/verify/credential/e379bd42f64a48e681e3a071457ef3e8" aria-label="View the AWS Certified AI Practitioner certificate"><img src="certs/aws-ai-practitioner.jpg" alt="" loading="lazy"><span>View certificate</span></button>
+          <figcaption><b>AWS Certified AI Practitioner</b><span>Issued Aug 2026 · valid to Aug 2029</span><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/e379bd42f64a48e681e3a071457ef3e8" target="_blank" rel="noopener">Verify on AWS ↗</a></figcaption></figure></div><div class="cl">
         <div class="ce"><i>CCNA</i><div><b>Cisco CCNA</b><span>2024</span></div></div>
         <div class="ce"><i>IoT</i><div><b>Cisco Introduction to IoT</b><span>2022</span></div></div></div></div>
     </div>
@@ -321,6 +355,7 @@ footer a:hover{color:var(--fg)}
   </div>
 </section>
 </main>
+<dialog id="certdlg" aria-label="Certificate"><button class="x" type="button" aria-label="Close">×</button><img alt=""><div class="cap"><b></b><a target="_blank" rel="noopener">Verify on AWS ↗</a></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer><div class="wrap"><span>© 2026 Sai Ram Reddy Solleti · Hammond, Indiana</span><a href="#top">Back to top</a></div></footer>
 
@@ -405,6 +440,11 @@ document.getElementById('stack').innerHTML=PROJ.map((p,i)=>`<article class="pj" 
   function count(el){if(reduce)return;const to=+el.dataset.to,dec=+el.dataset.dec||0,suf=el.dataset.suf||'',t0=performance.now();
     (function st(t){const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,4);el.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(st);})(t0);}
   document.querySelectorAll('.b').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');}));
+  const dlg=document.getElementById('certdlg'),dimg=dlg.querySelector('img');
+  document.querySelectorAll('.thumb').forEach(t=>t.addEventListener('click',()=>{dimg.src=t.dataset.cert;dimg.alt=t.dataset.title+' certificate';
+    dlg.querySelector('.cap b').textContent=t.dataset.title;dlg.querySelector('.cap a').href=t.dataset.verify;dlg.showModal();}));
+  dlg.querySelector('.x').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
   const copy=document.getElementById('copy'),toast=document.getElementById('toast');
   copy.addEventListener('click',async()=>{const em=copy.dataset.email;let ok=false;try{await navigator.clipboard.writeText(em);ok=true;}catch(e){}
     toast.textContent=ok?'Email copied: '+em:em;toast.classList.add('on');clearTimeout(copy._t);copy._t=setTimeout(()=>toast.classList.remove('on'),2400);});
