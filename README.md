@@ -1,15 +1,16 @@
 # solleti.dev
 
-Personal site and project portfolio for Sai Ram Reddy Solleti — AI/ML engineer.
+Personal site and project portfolio for Sai Ram Reddy Solleti — AI/ML and IoT engineer.
 
 Live at **[solleti.dev](https://solleti.dev)**.
 
 ## Stack
 
-None. One hand-written HTML file, no framework, no build step, no dependencies.
-Fonts are Archivo and IBM Plex Sans/Mono, served from Google Fonts. Everything else —
-layout, theming, the canvas waveform, scroll progress, section tracking, reveal
-transitions and the animated counters — is hand-written CSS and vanilla JS in one file.
+No framework and no build step: one hand-written HTML file. Fonts are Bricolage Grotesque, Inter and
+JetBrains Mono from Google Fonts. The 3D glass shapes use Three.js, loaded as an ES module from jsDelivr;
+everything else (bento grid, skill tabs, scroll-filled timeline, stacking project cards, the small result
+charts and the counters) is hand-written CSS and vanilla JavaScript. Motion is reduced for visitors who
+ask for it.
 
 ## Files
 
