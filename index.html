@@ -85,15 +85,14 @@ h2 .o{color:transparent;-webkit-text-stroke:1.2px rgba(238,243,246,.6)}
   font:500 13px/1 var(--sans);color:#cfd8de}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(60,240,190,.18);animation:pulse 2.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(60,240,190,0)}}
-.hero h1{margin:26px 0 0;font:780 clamp(50px,7.6vw,116px)/.92 var(--head);font-variation-settings:"opsz" 96,"wdth" 90;letter-spacing:-.03em}
+.hero h1{margin:0;font:780 clamp(50px,7.6vw,116px)/.92 var(--head);font-variation-settings:"opsz" 96,"wdth" 90;letter-spacing:-.03em}
 .hero h1 span{display:block}
 .hero .lede{margin:28px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:#c4cfd6;max-width:34ch}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.hint{position:absolute;right:max(24px,calc((100vw - 1200px)/2));bottom:34px;z-index:2;font:500 12px/1 var(--mono);color:var(--dim);letter-spacing:.04em}
-@media(max-width:860px){.hero{align-items:flex-end;padding-top:46svh}.hint{display:none}}
+@media(max-width:860px){.hero{align-items:flex-end;padding-top:46svh}}
 .pre .hero .txt>*{opacity:0;transform:translateY(30px)}
 .hero .txt>*{transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
-.hero .txt>*:nth-child(2){transition-delay:.12s}.hero .txt>*:nth-child(3){transition-delay:.24s}.hero .txt>*:nth-child(4){transition-delay:.36s}
+.hero .txt>*:nth-child(2){transition-delay:.14s}.hero .txt>*:nth-child(3){transition-delay:.28s}
 
 /* ticker */
 .ticker{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;position:relative;z-index:1;background:rgba(11,15,20,.6)}
@@ -104,8 +103,8 @@ h2 .o{color:transparent;-webkit-text-stroke:1.2px rgba(238,243,246,.6)}
 
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:16px;
-  grid-template-areas:"bio bio photo s1" "bio bio photo s2" "now now glass s3" "paper paper certs certs"}
-@media(max-width:980px){.bento{grid-template-columns:repeat(2,1fr);grid-template-areas:"bio bio" "photo s1" "photo s2" "now now" "glass s3" "paper paper" "certs certs"}}
+  grid-template-areas:"bio bio photo s1" "bio bio photo s2" "s3 glass paper paper" "certs certs paper paper"}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,1fr);grid-template-areas:"bio bio" "photo s1" "photo s2" "s3 glass" "paper paper" "certs certs"}}
 .b{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border-radius:var(--r);padding:26px;overflow:hidden;transition:border-color .3s}
 .b:hover{border-color:var(--line2)}
 .b::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(41,182,255,.12),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
@@ -123,13 +122,12 @@ h2 .o{color:transparent;-webkit-text-stroke:1.2px rgba(238,243,246,.6)}
 .stat b{font:780 clamp(40px,4.2vw,56px)/1 var(--head);font-variation-settings:"wdth" 90;letter-spacing:-.02em}
 .stat span{color:var(--mut);font-size:14.5px;line-height:1.4}
 .s1{grid-area:s1}.s2{grid-area:s2}.s3{grid-area:s3}
-.now{grid-area:now}
-.now h3,.paper h3{margin:0 0 8px;font:700 22px/1.25 var(--head);letter-spacing:-.015em}
-.now p,.paper p{margin:0;color:var(--mut);font-size:15px}
+.paper h3{margin:0 0 8px;font:700 22px/1.25 var(--head);letter-spacing:-.015em}
+.paper p{margin:0 0 18px;color:var(--mut);font-size:15px}
 .glass{grid-area:glass;padding:0;min-height:170px;background:radial-gradient(circle at 50% 50%,rgba(41,182,255,.18),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
 .glass canvas{position:absolute;inset:0;width:100%;height:100%}
-.paper{grid-area:paper}
-.paper .tag{display:inline-block;margin-top:16px;font:500 12px/1 var(--mono);padding:8px 12px;border-radius:999px;border:1px solid rgba(60,240,190,.4);color:var(--mint)}
+.paper{grid-area:paper;display:flex;flex-direction:column}
+.paper .tag{align-self:flex-start;margin-top:auto;font:500 12px/1 var(--mono);padding:8px 12px;border-radius:999px;border:1px solid rgba(60,240,190,.4);color:var(--mint)}
 .certs{grid-area:certs}
 .cl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:560px){.cl{grid-template-columns:1fr}}
@@ -229,7 +227,7 @@ footer a:hover{color:var(--fg)}
 <body class="pre">
 <div id="bar"></div>
 <nav class="nav" aria-label="Main">
-  <a class="me" href="#top"><i aria-hidden="true"></i>Sai Solleti</a>
+  <a class="me" href="#top"><i aria-hidden="true"></i>Solleti</a>
   <a class="l" href="#about">About</a><a class="l" href="#skills">Skills</a><a class="l" href="#journey">Journey</a><a class="l" href="#projects">Projects</a>
   <a class="cta" href="#contact">Let's talk</a>
 </nav>
@@ -239,13 +237,11 @@ footer a:hover{color:var(--fg)}
   <canvas id="gl-hero" aria-label="Interactive 3D glass sculpture, drag to rotate"></canvas>
   <div class="wrap">
     <div class="txt">
-      <span class="chip"><i></i>Graduating Dec 2026 · open to AI/ML and IoT roles</span>
       <h1><span>Sai Ram Reddy</span><span class="aur">Solleti</span></h1>
       <p class="lede">AI/ML engineer. I build voice agents, vision models and explainable health ML, and measure them on data they haven't seen.</p>
       <div class="ctas"><a class="btn pri" href="#projects">See my work</a><a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a></div>
     </div>
   </div>
-  <div class="hint" aria-hidden="true">drag the sculpture ↻</div>
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="row" id="tick"></div></div>
@@ -260,7 +256,6 @@ footer a:hover{color:var(--fg)}
       <div class="b photo rv"><img src="photo.jpg" alt="Sai Ram Reddy Solleti" loading="lazy"><span>Sai Ram Reddy Solleti<small>Hammond, Indiana</small></span></div>
       <div class="b stat s1 rv"><span class="lbl">gpa</span><b class="aur" data-to="4.0" data-dec="1">4.0</b><span>M.S. Applied Artificial Intelligence</span></div>
       <div class="b stat s2 rv"><span class="lbl">voice agent</span><b class="aur" data-to="95.6" data-dec="1" data-suf="%">95.6%</b><span>task completion over 90 staged calls</span></div>
-      <div class="b now rv"><span class="lbl">now</span><h3>Finishing my master's in December 2026</h3><p>Looking for AI/ML, IoT and edge-AI engineering roles where models go into real products.</p></div>
       <div class="b glass rv" aria-hidden="true"><canvas id="gl-bento"></canvas></div>
       <div class="b stat s3 rv"><span class="lbl">open source</span><b class="aur" data-to="7" data-dec="0">7</b><span>projects with public code on GitHub</span></div>
       <div class="b paper rv"><span class="lbl">publication · ieee aiiot 2026</span><h3>Agentic Purchase: A Trust-Aware Multi-Agent Framework for Autonomous E-Commerce with Live Marketplace Integration</h3>
@@ -288,7 +283,7 @@ footer a:hover{color:var(--fg)}
     <div class="tl" id="tl">
       <div class="fill" id="fill"></div>
       <div class="ti"><div class="d"><b>Jan 2025</b>May 2026</div><div class="c"><span class="k">research</span><h3>Research Assistant</h3><div class="org">Purdue University Northwest</div>
-        <p><b>Aug 2025 – May 2026.</b> Worked with <a href="https://www.linkedin.com/in/ashokdot117vusaraja/" target="_blank" rel="noopener">Dr. Ashok Vardhan Raja</a> on conversational AI and applied machine learning, taking the Hotel Voice Agent from implementation through evaluation design, measurement and technical write-up.</p>
+        <p><b>Aug 2025 – May 2026.</b> Worked with Dr. Ashok Vardhan Raja on conversational AI and applied machine learning, taking the Hotel Voice Agent from implementation through evaluation design, measurement and technical write-up.</p>
         <p><b>Jan 2025 – May 2025.</b> Worked with Yingbo Ma on an LLM chat app for ten non-Latin scripts, transliterating in the browser so raw text never leaves the client: 93.4% exact match on 1,000 prompts at 1.2 s median round trip.</p></div></div>
       <div class="ti"><div class="d"><b>Jan 2025</b>Dec 2026</div><div class="c"><span class="k">education</span><h3>M.S. Applied Artificial Intelligence</h3><div class="org">Purdue University Northwest · GPA 4.0 / 4.0</div>
         <p>Coursework across practical deep learning, quantum machine learning, generative AI, applied machine learning, high-performance computing and data visualization.</p></div></div>
@@ -371,18 +366,18 @@ const V={
    <text class="tx" x="8" y="72"><tspan style="fill:var(--ac)">intent</tspan> load_file  <tspan style="fill:var(--ac)">entity</tspan> FILE_PATH</text>
    <text class="tx" x="8" y="104">df = read_csv("sales.csv")</text></svg><div style="font:500 12px var(--mono);color:var(--mut);margin-top:12px">spaCy NER + GloVe · 100-snippet library</div>`};
 const PROJ=[
- {k:"voice",ac:"#3cf0be",cat:"Conversational AI",y:2026,t:"Hotel Voice Agent",r:"hotel-voice-agent",m:"95.6%",ml:"task completion, 90 staged calls",
-  d:"A phone line that takes hotel reservations with no human on it. Twilio and Deepgram handle the call, an LLM tool-calling agent in n8n works against a FastAPI booking backend on PostgreSQL, and ElevenLabs speaks the reply. All four failed calls were interface design, not model quality.",tags:["Twilio","Deepgram","ElevenLabs","n8n","FastAPI","PostgreSQL","AWS EC2"]},
- {k:"health",ac:"#29b6ff",cat:"Explainable health ML",y:2026,t:"Hypertension Positive Deviance",r:"hypertension-positive-deviance",m:"0.787",ml:"AUROC on a later NHANES cycle",
+ {k:"health",ac:"#3cf0be",cat:"Explainable health ML",y:2026,t:"Hypertension Positive Deviance",r:"hypertension-positive-deviance",m:"0.787",ml:"AUROC on a later NHANES cycle",
   d:"Who stays normotensive when a model says they shouldn't? A group project: a survey-weighted risk model, EBM and XGBoost transferred to a later NHANES cycle with no recalibration. Boosting barely helped but changed who was labelled a positive deviant.",tags:["Python","R survey","XGBoost","InterpretML","SHAP"]},
- {k:"vision",ac:"#7c8cff",cat:"Computer vision",y:2026,t:"Road Sign Classification",r:"road-sign-classification-resnet50",m:"98.46%",ml:"accuracy on held-out images",
-  d:"Two-phase ResNet-50 transfer learning on GTSRB: the head first on a frozen backbone (validation 79.2% to 92.6%), then the full network with cosine annealing and early stopping, with EfficientNet-B0 as a lighter comparison.",tags:["PyTorch","ResNet-50","EfficientNet-B0","torchvision"]},
- {k:"quantum",ac:"#3cf0be",cat:"Quantum computing",y:2026,t:"Quantum-Secured Voting",r:"quantum-secured-voting",m:"96-bit",ml:"ballot receipts from real circuits",
+ {k:"voice",ac:"#29b6ff",cat:"Conversational AI",y:2026,t:"Hotel Voice Agent",r:"hotel-voice-agent",m:"95.6%",ml:"task completion, 90 staged calls",
+  d:"A phone line that takes hotel reservations with no human on it. Twilio and Deepgram handle the call, an LLM tool-calling agent in n8n works against a FastAPI booking backend on PostgreSQL, and ElevenLabs speaks the reply. All four failed calls were interface design, not model quality.",tags:["Twilio","Deepgram","ElevenLabs","n8n","FastAPI","PostgreSQL","AWS EC2"]},
+ {k:"quantum",ac:"#7c8cff",cat:"Quantum computing",y:2026,t:"Quantum-Secured Voting",r:"quantum-secured-voting",m:"96-bit",ml:"ballot receipts from real circuits",
   d:"Ballot receipts and BB84 keys come from real Qiskit circuits rather than a pseudo-random generator. Voter identity is decoupled from ballots by SHA-256 commitment, and every event goes to a hash-chained audit log.",tags:["Qiskit","Qiskit Aer","Flask","SQLite"]},
- {k:"lang",ac:"#29b6ff",cat:"NLP & speech",y:2025,t:"Multilingual Transliteration Chat",r:"multilingual-transliteration-chat",m:"93.4%",ml:"exact match, 1,000 prompts",
-  d:"Chat with an LLM in ten non-Latin scripts, transliterated in the browser so raw text never leaves the client. No benchmark existed, so I built one: 100 questions in 10 languages, with faster-whisper voice input.",tags:["React","Node.js","OpenAI API","faster-whisper"]},
- {k:"ts",ac:"#7c8cff",cat:"Time series",y:2025,t:"Transformer Forecasting",r:"transformer-time-series-forecasting",m:"R² 0.921",ml:"on held-out Bitcoin windows",
+ {k:"vision",ac:"#3cf0be",cat:"Computer vision",y:2026,t:"Road Sign Classification",r:"road-sign-classification-resnet50",m:"98.46%",ml:"accuracy on held-out images",
+  d:"Two-phase ResNet-50 transfer learning on GTSRB: the head first on a frozen backbone (validation 79.2% to 92.6%), then the full network with cosine annealing and early stopping, with EfficientNet-B0 as a lighter comparison.",tags:["PyTorch","ResNet-50","EfficientNet-B0","torchvision"]},
+ {k:"ts",ac:"#29b6ff",cat:"Time series",y:2026,t:"Transformer Forecasting",r:"transformer-time-series-forecasting",m:"R² 0.921",ml:"on held-out Bitcoin windows",
   d:"A decoder-only transformer written from scratch in PyTorch, trained on 1,748 forty-step windows from an 87,000-record dataset. Residuals concentrate in high-volatility windows, where a model this size should struggle.",tags:["PyTorch","Pandas","NumPy","Scikit-learn"]},
+ {k:"lang",ac:"#7c8cff",cat:"NLP & speech",y:2025,t:"Multilingual Transliteration Chat",r:"multilingual-transliteration-chat",m:"93.4%",ml:"exact match, 1,000 prompts",
+  d:"Chat with an LLM in ten non-Latin scripts, transliterated in the browser so raw text never leaves the client. No benchmark existed, so I built one: 100 questions in 10 languages, with faster-whisper voice input.",tags:["React","Node.js","OpenAI API","faster-whisper"]},
  {k:"code",ac:"#3cf0be",cat:"NLP",y:2024,t:"Lang2Code",r:"Lang2Code",m:"20",ml:"intents from 525 labelled queries",
   d:"Plain-English requests mapped onto a library of 100 Python snippets by a custom spaCy entity model with GloVe embeddings, behind a REST API and client.",tags:["spaCy","GloVe","Flask","Python"]}];
 document.getElementById('stack').innerHTML=PROJ.map((p,i)=>`<article class="pj" style="--i:${i};--ac:${p.ac}" id="p-${p.k}">
